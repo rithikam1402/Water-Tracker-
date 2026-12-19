@@ -1,0 +1,497 @@
+:root {
+  --ink: #153342;
+  --muted: #6b8190;
+  --surface: rgba(255, 255, 255, 0.94);
+  --line: #dcecef;
+  --blue: #1689ac;
+  --blue-dark: #096e8e;
+  --blue-soft: #def5fa;
+  --success: #19a777;
+  --warning: #ed9f2d;
+  --danger: #dc6868;
+  --shadow: 0 26px 75px rgba(25, 92, 113, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(184, 235, 239, 0.9), transparent 31%),
+    radial-gradient(circle at 88% 85%, rgba(182, 215, 255, 0.72), transparent 33%),
+    linear-gradient(135deg, #effdfc 0%, #edf7ff 54%, #f5faff 100%);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 36px 20px;
+}
+
+.tracker-card {
+  width: min(100%, 760px);
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 30px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1,
+h2 {
+  font-family: "Manrope", sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.date {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.points-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border-radius: 15px;
+  color: #7a5906;
+  background: #fff4c9;
+}
+
+.points-badge > span {
+  font-size: 1.35rem;
+  color: #efa91d;
+}
+
+.points-badge div {
+  display: grid;
+}
+
+.points-badge strong {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.points-badge small {
+  margin-top: 3px;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.goal-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 34px 0 24px;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #e0f8fb, #eff9ff);
+}
+
+.goal-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.goal-copy p {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.goal-copy strong {
+  font-size: clamp(1.45rem, 4vw, 2rem);
+}
+
+.goal-copy > span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.water-progress {
+  --progress: 0deg;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: conic-gradient(var(--blue) var(--progress), rgba(255, 255, 255, 0.75) 0);
+  transition: background 300ms ease;
+}
+
+.water-progress__inner {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.water-progress strong {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.water-progress span {
+  margin-top: -13px;
+  color: var(--muted);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.progress-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--line);
+}
+
+.progress-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), #4dc5d5);
+  transition: width 300ms ease;
+}
+
+.reminder-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 26px 0 34px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.reminder-panel strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.reminder-panel p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.reminder-panel button {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  background: var(--blue);
+  font-weight: 700;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.reminder-panel button:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+.reminder-panel button.enabled {
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+}
+
+.schedule-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.schedule-heading h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.schedule-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.schedule-heading > span {
+  color: var(--blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.hour-list {
+  display: grid;
+  gap: 10px;
+}
+
+.hour-item {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+  animation: item-enter 220ms ease-out;
+}
+
+.hour-item.current {
+  border-color: #90d8e2;
+  box-shadow: 0 0 0 3px rgba(22, 137, 172, 0.08);
+}
+
+.hour-item.completed {
+  background: #f4fcf9;
+}
+
+.hour-item.missed {
+  background: #fffaf4;
+}
+
+.hour-time {
+  display: grid;
+  gap: 2px;
+  padding-right: 14px;
+  border-right: 1px solid var(--line);
+}
+
+.hour-time strong {
+  font-size: 0.95rem;
+}
+
+.hour-time span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hour-details {
+  display: grid;
+  gap: 3px;
+}
+
+.hour-details strong {
+  font-size: 0.92rem;
+}
+
+.hour-details span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.status-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #bcc9cd;
+}
+
+.completed .status-badge {
+  color: var(--success);
+}
+
+.completed .status-badge::before {
+  background: var(--success);
+}
+
+.missed .status-badge {
+  color: var(--warning);
+}
+
+.missed .status-badge::before {
+  background: var(--warning);
+}
+
+.hour-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.hour-actions button {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.hour-actions button:hover {
+  border-color: #9ed7df;
+  color: var(--blue-dark);
+}
+
+.hour-actions .complete-button {
+  border-color: var(--blue);
+  color: #fff;
+  background: var(--blue);
+}
+
+.hour-actions .complete-button:hover {
+  background: var(--blue-dark);
+}
+
+.hour-actions .undo-button {
+  color: var(--muted);
+}
+
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 22px 2px 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.tip span {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--blue);
+  background: var(--blue-soft);
+  font-weight: 700;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: min(360px, calc(100vw - 40px));
+  padding: 13px 17px;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--ink);
+  box-shadow: 0 12px 35px rgba(21, 51, 66, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+@media (max-width: 590px) {
+  .page-shell {
+    padding: 18px 12px;
+  }
+
+  .tracker-card {
+    padding: 26px 20px;
+    border-radius: 23px;
+  }
+
+  .goal-panel {
+    padding: 20px;
+  }
+
+  .water-progress {
+    width: 82px;
+    height: 82px;
+  }
+
+  .water-progress__inner {
+    width: 66px;
+    height: 66px;
+  }
+
+  .reminder-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hour-item {
+    grid-template-columns: 58px 1fr;
+  }
+
+  .hour-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

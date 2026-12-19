@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An hourly two-litre water tracker with reminders and rewards.">
+  <title>Hourly Water Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="water-tracker.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="tracker-card" aria-labelledby="page-title">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">DAILY HYDRATION</p>
+          <h1 id="page-title">Drink Water</h1>
+          <p class="date" id="today-date"></p>
+        </div>
+        <div class="points-badge" aria-label="Reward points">
+          <span aria-hidden="true">★</span>
+          <div>
+            <strong id="points-total">0</strong>
+            <small>points</small>
+          </div>
+        </div>
+      </header>
+
+      <div class="goal-panel">
+        <div class="goal-copy">
+          <p>Today's goal</p>
+          <strong><span id="completed-glasses">0</span> / 8 glasses</strong>
+          <span id="volume-text">0 of 2 litres</span>
+        </div>
+        <div class="water-progress" id="water-progress" role="img" aria-label="0% of daily water goal">
+          <div class="water-progress__inner">
+            <strong id="progress-percent">0%</strong>
+            <span>complete</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <span id="progress-bar"></span>
+      </div>
+
+      <div class="reminder-panel">
+        <div>
+          <strong>Hourly reminders</strong>
+          <p id="reminder-status">Enable alerts to get notified at each hour.</p>
+        </div>
+        <button type="button" id="enable-reminders">Enable alarms</button>
+      </div>
+
+      <div class="schedule-heading">
+        <div>
+          <h2>Hourly schedule</h2>
+          <p>One 250 ml glass every hour</p>
+        </div>
+        <span id="schedule-count">8 glasses</span>
+      </div>
+
+      <div class="hour-list" id="hour-list" aria-live="polite"></div>
+
+      <p class="tip">
+        <span aria-hidden="true">i</span>
+        A missed glass adds an extra hour at the end so you can still reach your 2 litre goal.
+      </p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="water-tracker.js"></script>
+</body>
+</html>
